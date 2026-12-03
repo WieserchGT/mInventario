@@ -83,6 +83,35 @@
   margin-top: 0.5rem;
 }
 
+.cropPreview {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  background: var(--color-surface-raised);
+}
+
+.cropImage {
+  position: absolute;
+  max-width: none;
+}
+
+.cropControl {
+  display: grid;
+  gap: 0.25rem;
+  color: var(--color-text);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.cropControl input {
+  width: 100%;
+  min-height: 3rem;
+  accent-color: var(--color-accent);
+}
+
 .previewDetails {
   display: grid;
   gap: 0.25rem;
@@ -113,4 +142,9 @@
 .remove:hover {
   border-color: var(--color-accent);
   color: var(--color-accent);
+}
+
+.remove:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
 }

@@ -18,10 +18,20 @@ const TIPOS_PERMITIDOS = new Set([
 
 type ImagenProcesada = {
   file: File;
-  url: string;
+  sourceUrl: string;
   originalSize: number;
   conversionServidor: boolean;
+  sourceWidth: number;
+  sourceHeight: number;
 };
+
+type Encuadre = {
+  zoom: number;
+  x: number;
+  y: number;
+};
+
+const ENCUADRE_INICIAL: Encuadre = { zoom: 1, x: 50, y: 50 };
 
 export default function ProductImageField({
   initialImageUrl = null,
@@ -34,12 +44,15 @@ export default function ProductImageField({
   const [error, setError] = useState("");
   const [procesando, setProcesando] = useState(false);
   const [eliminarImagenActual, setEliminarImagenActual] = useState(false);
+  const [encuadre, setEncuadre] = useState(ENCUADRE_INICIAL);
+  const [recorteAplicado, setRecorteAplicado] = useState(true);
   const inputRef = useRef<HTMLInputElement>(null);
-  const objectUrlRef = useRef<string | null>(null);
+  const sourceUrlRef = useRef<string | null>(null);
+  const sourceFileRef = useRef<File | null>(null);
 
   useEffect(
     () => () => {
-      if (objectUrlRef.current) URL.revokeObjectURL(objectUrlRef.current);
+      if (sourceUrlRef.current) URL.revokeObjectURL(sourceUrlRef.current);
     },
     [],
   );
@@ -50,10 +63,11 @@ export default function ProductImageField({
     setError("");
     setProcesando(true);
     try {
-      const resultado = await procesarImagen(file);
-      const url = URL.createObjectURL(resultado.file);
-      if (objectUrlRef.current) URL.revokeObjectURL(objectUrlRef.current);
-      objectUrlRef.current = url;
+      const resultado = await procesarImagen(file, ENCUADRE_INICIAL);
+      const sourceUrl = URL.createObjectURL(file);
+      if (sourceUrlRef.current) URL.revokeObjectURL(sourceUrlRef.current);
+      sourceUrlRef.current = sourceUrl;
+      sourceFileRef.current = file;
 
       const input = inputRef.current;
       if (input) {
@@ -63,7 +77,9 @@ export default function ProductImageField({
       }
 
       setEliminarImagenActual(false);
-      setImagen({ ...resultado, url, originalSize: file.size });
+      setEncuadre(ENCUADRE_INICIAL);
+      setRecorteAplicado(true);
+      setImagen({ ...resultado, sourceUrl, originalSize: file.size });
     } catch (cause) {
       setError(
         cause instanceof Error
@@ -86,18 +102,55 @@ export default function ProductImageField({
   }
 
   function quitarSeleccion() {
-    if (objectUrlRef.current) {
-      URL.revokeObjectURL(objectUrlRef.current);
-      objectUrlRef.current = null;
+    if (sourceUrlRef.current) {
+      URL.revokeObjectURL(sourceUrlRef.current);
+      sourceUrlRef.current = null;
     }
+    sourceFileRef.current = null;
     if (inputRef.current) inputRef.current.value = "";
     setImagen(null);
     setError("");
+    setEncuadre(ENCUADRE_INICIAL);
+    setRecorteAplicado(true);
+  }
+
+  async function aplicarRecorte() {
+    const sourceFile = sourceFileRef.current;
+    if (!sourceFile || !imagen) return;
+
+    setError("");
+    setProcesando(true);
+    try {
+      const resultado = await procesarImagen(sourceFile, encuadre);
+
+      const input = inputRef.current;
+      if (input) {
+        const transfer = new DataTransfer();
+        transfer.items.add(resultado.file);
+        input.files = transfer.files;
+      }
+
+      setImagen((actual) => (actual ? { ...actual, ...resultado } : actual));
+      setRecorteAplicado(true);
+    } catch (cause) {
+      setError(
+        cause instanceof Error
+          ? cause.message
+          : "No se pudo aplicar el recorte. Prueba con otra imagen.",
+      );
+    } finally {
+      setProcesando(false);
+    }
   }
 
   function quitarImagenExistente() {
     setEliminarImagenActual(true);
   }
+
+  const ladoRecorte = imagen
+    ? Math.min(imagen.sourceWidth, imagen.sourceHeight) / encuadre.zoom
+    : 1;
+  const escalaPrevia = imagen ? 100 / ladoRecorte : 100;
 
   return (
     <div className={styles.field} onPaste={alPegar} tabIndex={0}>
@@ -111,7 +164,7 @@ export default function ProductImageField({
         <svg aria-hidden="true" viewBox="0 0 20 20">
           <path d="M10 13V3m0 0L6.5 6.5M10 3l3.5 3.5M4 12v4h12v-4" />
         </svg>
-        {procesando ? "Preparando imagen..." : "Elegir imagen o tomar foto"}
+        {procesando ? "Preparando imagen..." : "Elegir de galería o tomar foto"}
         <input
           accept="image/jpeg,image/png,image/webp,image/gif,image/avif,image/bmp"
           aria-describedby="ayuda-imagen"
@@ -121,7 +174,7 @@ export default function ProductImageField({
           onChange={(event) => seleccionarImagen(event.currentTarget.files?.[0])}
           ref={inputRef}
           type="file"
-          capture="environment"
+          disabled={procesando}
         />
       </label>
       <p className={styles.help} id="ayuda-imagen">También puedes pegar una imagen.</p>
@@ -134,7 +187,87 @@ export default function ProductImageField({
 
       {imagen && (
         <div className={styles.preview}>
-          <ProductImage alt="Vista previa del producto" src={imagen.url} />
+          <div className={styles.cropPreview}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              alt="Vista previa del encuadre del producto"
+              className={styles.cropImage}
+              src={imagen.sourceUrl}
+              style={{
+                height: `${imagen.sourceHeight * escalaPrevia}%`,
+                left: `-${((imagen.sourceWidth - ladoRecorte) / ladoRecorte) * encuadre.x}%`,
+                top: `-${((imagen.sourceHeight - ladoRecorte) / ladoRecorte) * encuadre.y}%`,
+                width: `${imagen.sourceWidth * escalaPrevia}%`,
+              }}
+            />
+          </div>
+          <label className={styles.cropControl}>
+            <span>Acercamiento: {encuadre.zoom.toFixed(1)}×</span>
+            <input
+              disabled={procesando}
+              max="3"
+              min="1"
+              onChange={(event) => {
+                setEncuadre((actual) => ({
+                  ...actual,
+                  zoom: Number(event.currentTarget.value),
+                }));
+                setRecorteAplicado(false);
+              }}
+              step="0.1"
+              type="range"
+              value={encuadre.zoom}
+            />
+          </label>
+          <label className={styles.cropControl}>
+            <span>Posición horizontal: {encuadre.x}%</span>
+            <input
+              disabled={procesando}
+              max="100"
+              min="0"
+              onChange={(event) => {
+                setEncuadre((actual) => ({
+                  ...actual,
+                  x: Number(event.currentTarget.value),
+                }));
+                setRecorteAplicado(false);
+              }}
+              step="1"
+              type="range"
+              value={encuadre.x}
+            />
+          </label>
+          <label className={styles.cropControl}>
+            <span>Posición vertical: {encuadre.y}%</span>
+            <input
+              disabled={procesando}
+              max="100"
+              min="0"
+              onChange={(event) => {
+                setEncuadre((actual) => ({
+                  ...actual,
+                  y: Number(event.currentTarget.value),
+                }));
+                setRecorteAplicado(false);
+              }}
+              step="1"
+              type="range"
+              value={encuadre.y}
+            />
+          </label>
+          <p aria-live="polite" className={styles.help}>
+            {recorteAplicado
+              ? "La vista previa muestra el recorte que se guardará."
+              : "Ajusta la vista previa y aplica el recorte para guardar los cambios."}
+          </p>
+          <button
+            className={styles.remove}
+            disabled={recorteAplicado || procesando}
+            onClick={aplicarRecorte}
+            type="button"
+          >
+            {procesando ? "Aplicando recorte..." : "Aplicar recorte"}
+          </button>
           <div className={styles.previewDetails} aria-live="polite">
             {imagen.conversionServidor ? (
               <>
@@ -183,7 +316,13 @@ export default function ProductImageField({
 
 async function procesarImagen(
   file: File,
-): Promise<{ file: File; conversionServidor: boolean }> {
+  encuadre: Encuadre,
+): Promise<{
+  file: File;
+  conversionServidor: boolean;
+  sourceWidth: number;
+  sourceHeight: number;
+}> {
   const extension = file.name.split(".").pop()?.toLowerCase() ?? "";
   if (!TIPOS_PERMITIDOS.has(extension)) {
     if (["heic", "heif"].includes(extension) || file.type.includes("heic")) {
@@ -211,6 +350,8 @@ async function procesarImagen(
       );
     }
 
+    const sourceWidth = bitmap.width;
+    const sourceHeight = bitmap.height;
     const canvas = document.createElement("canvas");
     canvas.width = 1200;
     canvas.height = 1200;
@@ -219,11 +360,11 @@ async function procesarImagen(
       throw new Error("No se pudo preparar la imagen en este navegador. Prueba con JPG, PNG o WebP.");
     }
 
-    const escala = Math.min(1200 / bitmap.width, 1200 / bitmap.height);
-    const ancho = bitmap.width * escala;
-    const alto = bitmap.height * escala;
+    const lado = Math.min(bitmap.width, bitmap.height) / encuadre.zoom;
+    const origenX = ((bitmap.width - lado) * encuadre.x) / 100;
+    const origenY = ((bitmap.height - lado) * encuadre.y) / 100;
     context.clearRect(0, 0, canvas.width, canvas.height);
-    context.drawImage(bitmap, (1200 - ancho) / 2, (1200 - alto) / 2, ancho, alto);
+    context.drawImage(bitmap, origenX, origenY, lado, lado, 0, 0, 1200, 1200);
 
     for (let calidad = 0.85; calidad >= 0.2; calidad -= 0.05) {
       const blob = await new Promise<Blob | null>((resolve) => {
@@ -241,6 +382,8 @@ async function procesarImagen(
         return {
           file: new File([respaldo], "producto.png", { type: "image/png" }),
           conversionServidor: true,
+          sourceWidth,
+          sourceHeight,
         };
       }
       if (blob.size < TAMANO_FINAL_MAXIMO) {
@@ -250,11 +393,27 @@ async function procesarImagen(
             lastModified: Date.now(),
           }),
           conversionServidor: false,
+          sourceWidth,
+          sourceHeight,
         };
       }
     }
 
-    return { file, conversionServidor: true };
+    const blob = await new Promise<Blob | null>((resolve) => {
+      canvas.toBlob(resolve, "image/webp", 0.2);
+    });
+    if (!blob || blob.type !== "image/webp") {
+      throw new Error("No se pudo preparar la imagen en este navegador. Prueba con JPG, PNG o WebP.");
+    }
+    return {
+      file: new File([blob], `${file.name.replace(/\.[^.]+$/, "") || "producto"}.webp`, {
+        type: "image/webp",
+        lastModified: Date.now(),
+      }),
+      conversionServidor: true,
+      sourceWidth,
+      sourceHeight,
+    };
   } finally {
     bitmap.close();
   }
