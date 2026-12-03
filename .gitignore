@@ -2,6 +2,8 @@
 
 # dependencies
 /node_modules
+/.agents/
+skills-lock.json
 /.pnp
 .pnp.*
 .yarn/*
@@ -33,6 +35,7 @@ yarn-error.log*
 # Variables locales; la plantilla de ejemplo sí se versiona.
 .env*
 !.env.example
+/.env.local
 
 # vercel
 .vercel

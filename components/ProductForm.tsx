@@ -41,7 +41,6 @@ export default function ProductForm({
       <section className={styles.panel}>
         <div className={styles.panelHeading}>
           <h2>Información del producto</h2>
-          <p>Los campos marcados con * son obligatorios.</p>
         </div>
         <div className={styles.fields}>
           <label className={`${styles.field} ${styles.full}`}>
@@ -132,7 +131,6 @@ export default function ProductForm({
         <section className={styles.panel}>
           <div className={styles.panelHeading}>
             <h2>Lote inicial <span>(opcional)</span></h2>
-            <p>Agrega existencias y su fecha de caducidad.</p>
           </div>
           <div className={styles.fields}>
             <label className={styles.field}>
@@ -158,7 +156,6 @@ export default function ProductForm({
       <section className={styles.panel}>
         <div className={styles.panelHeading}>
           <h2>Fotografía</h2>
-          <p>La imagen se optimiza en el navegador antes de guardarse.</p>
         </div>
         <ProductImageField
           hasExistingImage={Boolean(producto?.imagen_path)}

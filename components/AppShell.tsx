@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { cerrarSesion } from "@/app/actions/auth";
 import ThemeToggle from "@/components/ThemeToggle";
@@ -36,6 +36,13 @@ const navegacion = [
   },
 ];
 
+const navegacionMovil = [
+  { etiqueta: "Dashboard", destino: "/", icono: "/menu-logos/dashboard.webp" },
+  { etiqueta: "Productos", destino: "/productos", icono: "/menu-logos/productos.webp" },
+  { etiqueta: "Caducar", destino: "/caducidad", icono: "/menu-logos/por-caducar.webp" },
+  { etiqueta: "Compras", destino: "/compras", icono: "/menu-logos/lista-compras.webp" },
+];
+
 function Icono({ children }: { children: React.ReactNode }) {
   return (
     <svg
@@ -55,12 +62,24 @@ function Icono({ children }: { children: React.ReactNode }) {
 export default function AppShell({
   children,
   email,
+  caducidadCount,
 }: {
   children: React.ReactNode;
   email: string;
+  caducidadCount: number;
 }) {
   const [menuAbierto, setMenuAbierto] = useState(false);
   const pathname = usePathname();
+  const searchParams = useSearchParams();
+  const rutaBusqueda = pathname.startsWith("/caducidad")
+    ? "/caducidad"
+    : pathname.startsWith("/compras")
+      ? "/compras"
+      : pathname.startsWith("/movimientos")
+        ? "/movimientos"
+        : pathname === "/"
+          ? "/"
+          : "/productos";
 
   return (
     <div className={styles.shell}>
@@ -72,7 +91,10 @@ export default function AppShell({
           type="button"
         />
       )}
-      <aside className={`${styles.sidebar} ${menuAbierto ? styles.sidebarOpen : ""}`}>
+      <aside
+        className={`${styles.sidebar} ${menuAbierto ? styles.sidebarOpen : ""}`}
+        id="side-navigation"
+      >
         <div className={styles.brand}>
           <Link className={styles.brandLink} href="/" onClick={() => setMenuAbierto(false)}>
             <Image
@@ -98,7 +120,6 @@ export default function AppShell({
           </button>
         </div>
 
-        <p className={styles.navCaption}>MENÚ</p>
         <nav className={styles.navigation} aria-label="Navegación principal">
           {navegacion.map((item) => {
             const activo =
@@ -123,23 +144,15 @@ export default function AppShell({
                 />
               </span>
               <span>{item.etiqueta}</span>
-              {item.etiqueta === "Por caducar" && <span className={styles.navCount}>2</span>}
+              {item.etiqueta === "Por caducar" && (
+                <span className={styles.navCount}>{caducidadCount}</span>
+              )}
             </Link>
             );
           })}
         </nav>
 
         <div className={styles.sidebarBottom}>
-          <div className={styles.storageCard}>
-            <span className={styles.storageIcon}>
-              <Icono><path d="M4 7h16v13H4zM8 7V4h8v3M8 12h8" /></Icono>
-            </span>
-            <span>
-              <strong>Tu espacio privado</strong>
-              <small>Solo tú puedes verlo</small>
-            </span>
-            <span className={styles.secureDot} />
-          </div>
           <Link
             aria-current={pathname === "/ajustes" ? "page" : undefined}
             className={`${styles.navItem} ${pathname === "/ajustes" ? styles.navItemActive : ""}`}
@@ -158,25 +171,21 @@ export default function AppShell({
               <span>Cerrar sesión</span>
             </button>
           </form>
-          <div className={styles.sidebarFoot}>INVENTARIO PERSONAL <span>·</span> 2026</div>
         </div>
       </aside>
 
       <div className={styles.mainArea}>
         <header className={styles.topbar}>
           <div className={styles.topbarLeft}>
-            <button
-              aria-label="Abrir navegación"
-              className={styles.menuButton}
-              onClick={() => setMenuAbierto(true)}
-              type="button"
-            >
-              <Icono><path d="M4 6h16M4 12h16M4 18h16" /></Icono>
-            </button>
-            <form action="/productos" className={styles.search} method="get">
+            <form action={rutaBusqueda} className={styles.search} method="get" role="search">
               <Icono><circle cx="10.8" cy="10.8" r="6.8" /><path d="m16 16 4 4" /></Icono>
-              <input aria-label="Buscar por nombre o marca" name="q" placeholder="Buscar por nombre o marca..." type="search" />
-              <kbd>⌘ K</kbd>
+              <input aria-label="Buscar por nombre o marca" defaultValue={searchParams.get("q") ?? ""} name="q" placeholder="Buscar..." type="search" />
+              {pathname.startsWith("/productos") && searchParams.get("categoria") && (
+                <input name="categoria" type="hidden" value={searchParams.get("categoria") ?? ""} />
+              )}
+              {pathname.startsWith("/movimientos") && searchParams.get("tipo") && (
+                <input name="tipo" type="hidden" value={searchParams.get("tipo") ?? ""} />
+              )}
             </form>
           </div>
           <div className={styles.topbarRight}>
@@ -186,14 +195,13 @@ export default function AppShell({
               <summary aria-label="Abrir menú de cuenta" className={styles.profile}>
                 <span className={styles.avatar}>{email.charAt(0).toUpperCase() || "U"}</span>
                 <span className={styles.profileInfo}>
-                  <strong>Mi cuenta</strong>
-                  <small>Inventario privado</small>
+                  <strong className={styles.accountName}>Mi cuenta</strong>
+                  <small>{email}</small>
                 </span>
-                <Icono><path d="m7 10 5 5 5-5" /></Icono>
               </summary>
               <div className={styles.accountDropdown}>
-                <span className={styles.accountLabel}>Sesión iniciada como</span>
-                <strong className={styles.accountEmail}>{email}</strong>
+                <strong className={styles.accountName}>Mi cuenta</strong>
+                <span className={styles.accountEmail}>{email}</span>
                 <form action={cerrarSesion}>
                   <button className={styles.logoutButton} type="submit">
                     <Icono><path d="M10 17l5-5-5-5M15 12H3M21 19V5" /></Icono>
@@ -204,8 +212,41 @@ export default function AppShell({
             </details>
           </div>
         </header>
-        <div className={styles.content}>{children}</div>
+        <div className={styles.content} id="main-content">{children}</div>
       </div>
+      <nav aria-label="Navegación móvil" className={styles.mobileNav}>
+        {navegacionMovil.map((item) => {
+          const activo =
+            pathname === item.destino ||
+            (item.destino !== "/" && pathname.startsWith(`${item.destino}/`));
+          return (
+            <Link
+              aria-current={activo ? "page" : undefined}
+              className={styles.mobileNavItem}
+              href={item.destino}
+              key={item.destino}
+              onClick={() => setMenuAbierto(false)}
+            >
+              <span className={styles.mobileNavIcon}>
+                <Image alt="" height={28} src={item.icono} width={28} />
+              </span>
+              <span>{item.etiqueta}</span>
+            </Link>
+          );
+        })}
+        <button
+          aria-controls="side-navigation"
+          aria-expanded={menuAbierto}
+          className={`${styles.mobileNavItem} ${menuAbierto ? styles.mobileNavMoreActive : ""}`}
+          onClick={() => setMenuAbierto((abierto) => !abierto)}
+          type="button"
+        >
+          <span className={styles.mobileNavIcon}>
+            <Icono><path d="M4 6h16M4 12h16M4 18h16" /></Icono>
+          </span>
+          <span>Más</span>
+        </button>
+      </nav>
     </div>
   );
 }

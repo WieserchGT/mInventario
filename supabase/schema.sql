@@ -148,15 +148,14 @@ select
   case
     when min(l.fecha_caducidad) filter (where l.cantidad > 0) < current_date
       then 'vencido'
-    when min(l.fecha_caducidad) filter (where l.cantidad > 0) <= current_date + 30
+    when min(l.fecha_caducidad) filter (where l.cantidad > 0) <= (current_date + interval '1 month')::date
       then 'naranja'
-    when min(l.fecha_caducidad) filter (where l.cantidad > 0) <= current_date + 183
+    when min(l.fecha_caducidad) filter (where l.cantidad > 0) <= (current_date + interval '6 months')::date
       then 'amarillo'
     when min(l.fecha_caducidad) filter (where l.cantidad > 0) is not null
       then 'verde'
     else null
-  end as estado_caducidad,
-  min(l.fecha_caducidad) filter (where l.cantidad > 0) as caducidad_proxima
+  end as estado_caducidad
 from public.productos p
 left join public.lotes l
   on l.producto_id = p.id

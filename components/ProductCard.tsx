@@ -1,15 +1,9 @@
 import Link from "next/link";
 import ProductImage from "@/components/ProductImage";
 import type { ProductoResumen } from "@/lib/productos/types";
+import { textoCaducidad } from "@/lib/productos/data";
 import { ProductMenu } from "./ProductMenu";
 import styles from "./ProductCard.module.css";
-
-const etiquetasCaducidad = {
-  verde: "Vigente",
-  amarillo: "Próxima",
-  naranja: "Urgente",
-  vencido: "Vencido",
-} as const;
 
 const clasesCaducidad = {
   verde: styles.verde,
@@ -23,17 +17,8 @@ const moneda = new Intl.NumberFormat("es-MX", {
   currency: "MXN",
 });
 
-const fecha = new Intl.DateTimeFormat("es-MX", {
-  day: "numeric",
-  month: "short",
-  year: "numeric",
-});
-
 export default function ProductCard({ producto }: { producto: ProductoResumen }) {
   const estado = producto.estado_caducidad;
-  const fechaCaducidad = producto.caducidad_proxima
-    ? fecha.format(new Date(`${producto.caducidad_proxima}T00:00:00`))
-    : null;
 
   return (
     <article className={styles.card}>
@@ -70,13 +55,13 @@ export default function ProductCard({ producto }: { producto: ProductoResumen })
             {producto.stock_total} {producto.stock_total === 1 ? "caja" : "cajas"}
           </span>
         </div>
-        {estado && fechaCaducidad ? (
+        {estado && producto.caducidad_proxima ? (
           <span className={`${styles.expiry} ${clasesCaducidad[estado]}`}>
             <span className={styles.dot} />
-            {estado === "vencido" ? "Vencido" : `${etiquetasCaducidad[estado]} · ${fechaCaducidad}`}
+            {textoCaducidad(producto.caducidad_proxima)}
           </span>
         ) : (
-          <span className={styles.noExpiry}>Sin lote con existencias</span>
+          <span className={styles.noExpiry}>Sin caducidad registrada</span>
         )}
       </div>
     </article>

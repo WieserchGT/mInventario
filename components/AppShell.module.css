@@ -1,12 +1,29 @@
 .shell {
+  position: relative;
   display: flex;
   min-height: 100dvh;
+  isolation: isolate;
+  overflow: clip;
   background: var(--color-background);
+}
+
+.shell::before {
+  position: fixed;
+  z-index: -1;
+  inset: 9% 1.5% auto auto;
+  width: min(34vw, 27rem);
+  aspect-ratio: 0.9;
+  border-radius: 3rem;
+  background: var(--color-accent);
+  content: "";
+  opacity: 0.86;
+  pointer-events: none;
+  transform: rotate(12deg);
 }
 
 .sidebar {
   position: fixed;
-  z-index: 20;
+  z-index: 40;
   inset: 1rem auto 1rem 1rem;
   display: flex;
   width: 18rem;
@@ -16,7 +33,6 @@
   border-radius: var(--radius-panel);
   background: var(--color-surface);
   box-shadow: var(--shadow-card);
-  transition: transform 200ms ease, background-color 200ms ease;
 }
 
 .brand {
@@ -45,9 +61,10 @@
 
 .brandText {
   color: var(--color-text);
-  font-size: 1.25rem;
-  font-weight: 800;
-  letter-spacing: -0.035em;
+  font-family: var(--font-marca), var(--font-sans), sans-serif;
+  font-size: 1.8rem;
+  font-weight: 400;
+  line-height: 1.1;
 }
 
 .mobileClose {
@@ -66,11 +83,12 @@
 .navigation {
   display: grid;
   gap: 0.4rem;
+  margin-top: 2rem;
 }
 
 .navItem {
   display: flex;
-  min-height: 3.15rem;
+  min-height: 3.25rem;
   align-items: center;
   gap: 0.8rem;
   padding: 0.55rem 1rem;
@@ -78,10 +96,9 @@
   border-radius: var(--radius-pill);
   background: transparent;
   color: var(--color-muted);
-  font-size: 1.05rem;
+  font-size: 1.1875rem;
   font-weight: 700;
   text-align: left;
-  transition: background-color 180ms ease, color 180ms ease;
 }
 
 .navIconWrap {
@@ -93,7 +110,7 @@
   overflow: hidden;
   border: 1px solid var(--color-border);
   border-radius: 50%;
-  background: #20272c;
+  background: var(--color-surface-raised);
 }
 
 .navIcon {
@@ -204,6 +221,8 @@
 }
 
 .mainArea {
+  position: relative;
+  z-index: 1;
   display: flex;
   min-width: 0;
   min-height: 100dvh;
@@ -248,7 +267,6 @@
   border-radius: var(--radius-pill);
   background: var(--color-background);
   color: var(--color-muted);
-  transition: border-color 180ms ease, box-shadow 180ms ease;
 }
 
 .search:focus-within {
@@ -269,7 +287,7 @@
   outline: 0;
   background: transparent;
   color: var(--color-text);
-  font-size: 1rem;
+  font-size: 1.125rem;
 }
 
 .search input::placeholder {
@@ -288,14 +306,13 @@
 }
 
 .iconButton {
-  width: 3rem;
-  height: 3rem;
+  width: 3.25rem;
+  height: 3.25rem;
   flex: 0 0 auto;
   border: 1px solid var(--color-border);
   border-radius: 50%;
   background: var(--color-surface-raised);
   color: var(--color-text);
-  transition: border-color 180ms ease, color 180ms ease, background-color 180ms ease;
 }
 
 .iconButton:hover {
@@ -331,6 +348,7 @@
   text-align: left;
   cursor: pointer;
   list-style: none;
+  max-width: min(22rem, 42vw);
 }
 
 .profile::-webkit-details-marker {
@@ -350,21 +368,23 @@
   box-shadow: var(--shadow-card-hover);
 }
 
-.accountLabel,
 .accountEmail {
   display: block;
-}
-
-.accountLabel {
-  color: var(--color-muted);
-  font-size: 1rem;
 }
 
 .accountEmail {
   overflow-wrap: anywhere;
   margin-top: 0.35rem;
   color: var(--color-text);
+  font-family: var(--font-sans), sans-serif;
   font-size: 1rem;
+  font-weight: 400;
+}
+
+.accountName {
+  color: var(--color-text);
+  font-family: var(--font-cuenta), var(--font-sans), sans-serif;
+  font-size: 1.25rem;
   font-weight: 700;
 }
 
@@ -383,7 +403,6 @@
   font-size: 1rem;
   font-weight: 700;
   text-align: left;
-  transition: border-color 180ms ease, color 180ms ease;
 }
 
 .logoutButton:hover {
@@ -415,15 +434,21 @@
   display: block;
 }
 
-.profileInfo strong {
-  font-size: 1rem;
-  font-weight: 800;
+.profileInfo .accountName {
+  max-width: 15rem;
+  font-size: 1.25rem;
+  line-height: 1.15;
 }
 
 .profileInfo small {
-  margin-top: 0.1rem;
+  max-width: 15rem;
+  overflow: hidden;
   color: var(--color-muted);
+  font-family: var(--font-sans), sans-serif;
   font-size: 1rem;
+  font-weight: 400;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .profile > svg {
@@ -436,11 +461,54 @@
 .content {
   min-width: 0;
   flex: 1;
+  margin: 1rem 1rem 1rem 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-panel);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
 }
 
-.menuButton,
 .scrim {
   display: none;
+}
+
+.mobileNav {
+  display: none;
+}
+
+@supports (backdrop-filter: blur(1px)) {
+  .sidebar,
+  .topbar,
+  .accountDropdown,
+  .mobileNav {
+    border-color: rgb(255 255 255 / 18%);
+    background: rgb(255 255 255 / 8%);
+    backdrop-filter: blur(24px) saturate(180%);
+    box-shadow: inset 0 1px rgb(255 255 255 / 10%), var(--shadow-card);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .sidebar,
+  .topbar,
+  .accountDropdown,
+  .mobileNav {
+    border-color: var(--color-border-strong);
+    background: var(--color-surface);
+    backdrop-filter: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sidebar,
+  .navItem,
+  .topbar,
+  .search,
+  .accountDropdown,
+  .mobileNavItem {
+    transition: transform 200ms ease, background-color 200ms ease, color 200ms ease,
+      border-color 200ms ease;
+  }
 }
 
 @media (max-width: 1100px) {
@@ -452,7 +520,6 @@
     margin-left: 18.5rem;
   }
 
-  .profileInfo,
   .profile > svg,
   .topbarDivider {
     display: none;
@@ -500,30 +567,102 @@
 
   .topbarLeft,
   .topbarRight {
+    flex: 0 1 auto;
+    min-width: 0;
     gap: 0.65rem;
   }
 
-  .menuButton {
-    display: grid;
-    width: 3rem;
-    height: 3rem;
-    flex: 0 0 auto;
-    place-items: center;
-    border: 1px solid var(--color-border);
-    border-radius: 50%;
-    background: var(--color-surface-raised);
-    color: var(--color-text);
-  }
-
   .search {
-    width: min(17rem, 48vw);
-    min-height: 3rem;
+    width: min(17rem, 40vw);
+    min-height: 3.25rem;
     gap: 0.5rem;
     padding-inline: 0.8rem;
   }
 
-  .search kbd {
-    display: none;
+  .profile {
+    max-width: 28vw;
+    gap: 0.4rem;
+  }
+
+  .profileInfo {
+    min-width: 0;
+  }
+
+  .profileInfo .accountName {
+    font-size: 1.125rem;
+  }
+
+  .profileInfo small {
+    max-width: 20vw;
+  }
+
+  .content {
+    margin: 0.75rem 0.75rem 6.5rem;
+    border-radius: 2rem;
+  }
+
+  .mobileNav {
+    position: fixed;
+    z-index: 25;
+    inset: auto 0.75rem 0.75rem;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 0.25rem;
+    padding: 0.4rem;
+    border: 1px solid var(--color-border);
+    border-radius: 2rem;
+    box-shadow: var(--shadow-card);
+  }
+
+  .mobileNavItem {
+    display: grid;
+    min-width: 0;
+    min-height: 3.25rem;
+    align-content: center;
+    justify-items: center;
+    gap: 0.15rem;
+    padding: 0.25rem 0.1rem;
+    border: 1px solid transparent;
+    border-radius: 1.4rem;
+    background: transparent;
+    color: var(--color-muted);
+    font: inherit;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.05;
+    text-align: center;
+  }
+
+  .mobileNavItem[aria-current="page"] {
+    border-color: var(--color-accent);
+    background: var(--color-accent);
+    color: var(--color-accent-contrast);
+  }
+
+  .mobileNavMoreActive {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+  }
+
+  .mobileNavIcon {
+    display: grid;
+    width: 2rem;
+    height: 2rem;
+    place-items: center;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+  }
+
+  .mobileNavIcon img {
+    width: 1.65rem;
+    height: 1.65rem;
+    object-fit: contain;
+  }
+
+  .mobileNavIcon svg {
+    width: 1.2rem;
+    height: 1.2rem;
   }
 
   .scrim {
@@ -532,7 +671,7 @@
     inset: 0;
     display: block;
     border: 0;
-    background: #10191dbd;
+    background: #000000b8;
   }
 }
 
@@ -547,12 +686,31 @@
   }
 
   .search {
-    width: min(12.5rem, 43vw);
+    width: min(12.5rem, 35vw);
     padding-inline: 0.65rem;
   }
 
-  .profileInfo,
-  .profile > svg {
-    display: none;
+  .profile {
+    max-width: 31vw;
+  }
+
+  .profileInfo small {
+    max-width: 22vw;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) and (max-width: 720px) {
+  .mobileNav {
+    background: var(--color-surface);
+  }
+
+  .sidebar {
+    background: var(--color-surface);
+  }
+}
+
+@media (max-width: 720px) and (prefers-reduced-motion: reduce) {
+  .sidebar {
+    transition: none;
   }
 }

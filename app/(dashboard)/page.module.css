@@ -13,26 +13,11 @@
   margin-bottom: 3rem;
 }
 
-.eyebrow {
-  margin-bottom: 0.75rem;
-  color: var(--color-accent);
-  font-size: 1rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-}
-
 .heading h1 {
-  font-size: clamp(2.2rem, 5vw, 3.6rem);
+  font-size: clamp(1.5rem, 4vw, 2.6rem);
   font-weight: 800;
   letter-spacing: -0.045em;
   line-height: 1.15;
-}
-
-.description {
-  max-width: 42rem;
-  margin-top: 0.75rem;
-  color: var(--color-muted);
-  font-size: 1.125rem;
 }
 
 .actions {
@@ -41,7 +26,8 @@
   gap: 0.75rem;
 }
 
-.actions button {
+.actions button,
+.actions a {
   display: inline-flex;
   min-height: 3.25rem;
   align-items: center;
@@ -99,10 +85,6 @@
   color: var(--color-accent-contrast);
 }
 
-.actions button:disabled {
-  opacity: 0.78;
-}
-
 .sectionHeading {
   display: flex;
   align-items: baseline;
@@ -118,6 +100,35 @@
 .sectionHeading span {
   color: var(--color-muted);
   font-size: 1rem;
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.metric {
+  display: grid;
+  min-width: 0;
+  gap: 0.6rem;
+  padding: 1.25rem 1.5rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+}
+
+.metric h2 {
+  color: var(--color-muted);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.metric strong {
+  overflow-wrap: anywhere;
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  font-weight: 800;
 }
 
 .productGrid {
@@ -143,7 +154,7 @@
     box-shadow: var(--shadow-card-hover);
   }
 
-  .actions button:not(:disabled):hover {
+  .actions a:hover {
     transform: translateY(-1px);
     border-color: var(--color-accent);
   }
@@ -359,6 +370,14 @@
 }
 
 @media (max-width: 560px) {
+  .metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .metric {
+    padding: 1rem;
+  }
+
   .productGrid {
     grid-template-columns: minmax(0, 1fr);
   }

@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import AppShell from "@/components/AppShell";
 import { createClient } from "@/lib/supabase/server";
 import { getUserOrNull } from "@/lib/supabase/session";
+import { obtenerConteoCaducidad } from "@/lib/productos/data";
 
 export const dynamic = "force-dynamic";
 
@@ -20,5 +21,11 @@ export default async function DashboardLayout({ children }: { children: ReactNod
     redirect("/login");
   }
 
-  return <AppShell email={user.email ?? ""}>{children}</AppShell>;
+  const caducidadCount = await obtenerConteoCaducidad(supabase);
+
+  return (
+    <AppShell caducidadCount={caducidadCount} email={user.email ?? ""}>
+      {children}
+    </AppShell>
+  );
 }

@@ -3,13 +3,13 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import ProductImage from "@/components/ProductImage";
 import ProductToast from "@/components/ProductToast";
-import { obtenerProducto } from "@/lib/productos/data";
+import ProductLotManager from "@/components/ProductLotManager";
+import { obtenerProducto, textoCaducidad } from "@/lib/productos/data";
 import { createClient } from "@/lib/supabase/server";
+import { consumirProducto } from "./actions";
 import styles from "./detail.module.css";
 
 const moneda = new Intl.NumberFormat("es-MX", { style: "currency", currency: "MXN" });
-const fecha = new Intl.DateTimeFormat("es-MX", { day: "numeric", month: "long", year: "numeric" });
-
 export async function generateMetadata({
   params,
 }: {
@@ -17,7 +17,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const [{ id }, supabase] = await Promise.all([params, createClient()]);
   const producto = await obtenerProducto(supabase, id);
-  return { title: producto ? `${producto.nombre} | Arciniega` : "Producto | Arciniega" };
+  return { title: producto?.nombre ?? "Producto" };
 }
 
 export default async function ProductoDetallePage({
@@ -25,7 +25,7 @@ export default async function ProductoDetallePage({
   searchParams,
 }: {
   params: Promise<{ id: string }>;
-  searchParams: Promise<{ aviso?: string }>;
+  searchParams: Promise<{ aviso?: string; fallo?: string }>;
 }) {
   const [{ id }, query, supabase] = await Promise.all([params, searchParams, createClient()]);
   const producto = await obtenerProducto(supabase, id);
@@ -33,11 +33,11 @@ export default async function ProductoDetallePage({
 
   return (
     <main className={styles.main}>
-      <ProductToast aviso={query.aviso} />
+      <ProductToast aviso={query.aviso} fallo={query.fallo} />
       <Link className={styles.back} href="/productos">← Volver a productos</Link>
       <div className={styles.header}>
         <div>
-          <p className={styles.eyebrow}>{producto.categoria}</p>
+          <p className="inventory-label">Inventario</p>
           <h1>{producto.nombre}</h1>
           <p className={styles.subtitle}>
             {producto.marca || "Sin marca"} · {producto.presentacion}
@@ -45,7 +45,7 @@ export default async function ProductoDetallePage({
           </p>
         </div>
         <Link className={styles.edit} href={`/productos/${producto.id}/editar`}>
-          Editar producto
+          Editar
         </Link>
       </div>
 
@@ -66,6 +66,14 @@ export default async function ProductoDetallePage({
             <div><dt>Precio unitario</dt><dd>{producto.precio === null ? "Sin precio" : moneda.format(producto.precio)}</dd></div>
             <div><dt>Stock mínimo</dt><dd>{producto.stock_minimo} cajas</dd></div>
             <div><dt>Stock actual</dt><dd>{producto.stock_total} cajas</dd></div>
+            <div>
+              <dt>Caducidad próxima</dt>
+              <dd>
+                {producto.caducidad_proxima
+                  ? `${textoCaducidad(producto.caducidad_proxima)} · ${producto.caducidad_proxima}`
+                  : "Sin caducidad"}
+              </dd>
+            </div>
             <div className={styles.notes}><dt>Notas</dt><dd>{producto.notas || "Sin notas"}</dd></div>
           </dl>
         </div>
@@ -74,30 +82,15 @@ export default async function ProductoDetallePage({
       <section className={styles.lots} aria-labelledby="lotes-heading">
         <div className={styles.lotsHeading}>
           <div>
-            <p className={styles.eyebrow}>EXISTENCIAS</p>
             <h2 id="lotes-heading">Lotes</h2>
           </div>
-          <span>{producto.lotes.length} {producto.lotes.length === 1 ? "lote" : "lotes"}</span>
+          <form action={consumirProducto.bind(null, producto.id)}>
+            <button className={styles.consume} disabled={producto.stock_total < 1} type="submit">
+              Consumir FEFO −1
+            </button>
+          </form>
         </div>
-        {producto.lotes.length ? (
-          <div className={styles.lotList}>
-            {producto.lotes.map((lote) => (
-              <article className={styles.lot} key={lote.id}>
-                <div>
-                  <strong>{lote.cantidad} {lote.cantidad === 1 ? "caja" : "cajas"}</strong>
-                  <span>Caduca el {fecha.format(new Date(`${lote.fecha_caducidad}T00:00:00`))}</span>
-                </div>
-                <div>
-                  <strong>{lote.lugar_compra || "Lugar de compra no especificado"}</strong>
-                  {lote.fecha_compra && <span>Comprado el {fecha.format(new Date(`${lote.fecha_compra}T00:00:00`))}</span>}
-                </div>
-                {lote.unidades_por_caja && <span>{lote.unidades_por_caja} unidades por caja</span>}
-              </article>
-            ))}
-          </div>
-        ) : (
-          <p className={styles.noLots}>Este producto todavía no tiene lotes registrados.</p>
-        )}
+        <ProductLotManager lotes={producto.lotes} productoId={producto.id} />
       </section>
     </main>
   );

@@ -84,7 +84,7 @@ export async function guardarProducto(
       return { error: "No se pudo actualizar el producto. Revisa los datos e inténtalo otra vez." };
     }
 
-    const errorLoteNuevo = await crearLoteInicial(supabase, formData, usuario.id, productoId);
+    const errorLoteNuevo = await crearLoteInicial(supabase, formData, productoId);
     if (errorLoteNuevo) {
       return {
         error: `El producto se actualizó, pero no se pudo añadir el lote: ${errorLoteNuevo}`,
@@ -119,7 +119,7 @@ export async function guardarProducto(
     return { error: "No se pudo guardar el producto. Revisa los datos e inténtalo otra vez." };
   }
 
-  const errorLoteNuevo = await crearLoteInicial(supabase, formData, usuario.id, creado.id);
+  const errorLoteNuevo = await crearLoteInicial(supabase, formData, creado.id);
   if (errorLoteNuevo) {
     const { error: borrarProductoError } = await supabase
       .from("productos")
@@ -266,18 +266,19 @@ function validarLoteInicial(formData: FormData): string | null {
 async function crearLoteInicial(
   supabase: Awaited<ReturnType<typeof createClient>>,
   formData: FormData,
-  userId: string,
   productoId: string,
 ): Promise<string | null> {
   const cantidad = texto(formData, "cantidad_lote");
   if (!cantidad) return null;
 
-  const { error } = await supabase.from("lotes").insert({
-    producto_id: productoId,
-    user_id: userId,
-    cantidad: Number(cantidad),
-    fecha_caducidad: texto(formData, "fecha_caducidad"),
-    lugar_compra: textoOpcional(formData, "lugar_compra"),
+  const { error } = await supabase.rpc("guardar_lote", {
+    p_producto_id: productoId,
+    p_lote_id: null,
+    p_cantidad: Number(cantidad),
+    p_unidades_por_caja: null,
+    p_fecha_caducidad: texto(formData, "fecha_caducidad"),
+    p_fecha_compra: null,
+    p_lugar_compra: textoOpcional(formData, "lugar_compra"),
   });
 
   if (error) {

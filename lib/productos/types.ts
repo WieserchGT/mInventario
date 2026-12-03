@@ -33,6 +33,33 @@ export type ProductoDetalle = ProductoResumen & {
   lotes: LoteProducto[];
 };
 
+export type LoteConProducto = LoteProducto & {
+  producto_id: string;
+  producto_nombre: string;
+  producto_marca: string | null;
+};
+
+export type MovimientoInventario = {
+  id: string;
+  lote_id: string | null;
+  producto_id: string;
+  tipo: "entrada" | "salida" | "ajuste";
+  cantidad: number;
+  fecha: string;
+  nota: string | null;
+  producto_nombre: string;
+  lote_fecha_caducidad: string | null;
+};
+
+export type EstadisticasInventario = {
+  productos: number;
+  cajas: number;
+  caducan30: number;
+  caducan90: number;
+  stockBajo: number;
+  valor: number;
+};
+
 export const CATEGORIAS_PRODUCTO = [
   "Gotas oftálmicas",
   "Pastillas",

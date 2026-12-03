@@ -17,9 +17,8 @@ export default function ErrorDashboard({
   return (
     <main className={styles.main}>
       <section className={styles.panel} role="alert">
-        <h1>No se pudo cargar esta página</h1>
-        <p>Ocurrió un problema al consultar tu inventario. Inténtalo de nuevo.</p>
-        <button onClick={reset} type="button">Volver a intentar</button>
+        <h1>No se pudo cargar la información</h1>
+        <button onClick={reset} type="button">Reintentar</button>
       </section>
     </main>
   );

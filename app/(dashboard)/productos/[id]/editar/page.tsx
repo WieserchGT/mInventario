@@ -7,7 +7,7 @@ import { obtenerProducto } from "@/lib/productos/data";
 import { createClient } from "@/lib/supabase/server";
 
 export const metadata: Metadata = {
-  title: "Editar producto | Arciniega",
+  title: "Editar producto",
 };
 
 export default async function EditarProductoPage({
@@ -22,7 +22,7 @@ export default async function EditarProductoPage({
   return (
     <main className={styles.main}>
       <Link className={styles.back} href={`/productos/${producto.id}`}>← Volver al detalle</Link>
-      <p className={styles.eyebrow}>INVENTARIO</p>
+      <p className="inventory-label">Inventario</p>
       <h1>Editar producto</h1>
       <ProductForm esEdicion producto={producto} />
     </main>

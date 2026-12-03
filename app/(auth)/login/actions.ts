@@ -15,20 +15,18 @@ export async function iniciarSesion(
   const password = String(formData.get("password") ?? "");
 
   if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    return { error: "Escribe un correo electrónico válido." };
+    return { error: "Escribe un correo válido." };
   }
 
   if (!password) {
-    return { error: "Escribe tu contraseña." };
+    return { error: "Escribe la contraseña." };
   }
 
   const supabase = await createClient();
   const { error } = await supabase.auth.signInWithPassword({ email, password });
 
   if (error) {
-    return {
-      error: "No pudimos iniciar sesión. Revisa tu correo y contraseña e inténtalo de nuevo.",
-    };
+    return { error: "Correo o contraseña incorrectos." };
   }
 
   redirect("/");

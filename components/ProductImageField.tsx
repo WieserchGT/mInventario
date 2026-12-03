@@ -105,9 +105,7 @@ export default function ProductImageField({
         Imagen del producto
       </label>
       <p className={styles.guide}>
-        Ideal: foto cuadrada 1200 × 1200 px, fondo blanco o transparente, producto
-        centrado con margen. Formatos JPG, PNG, WebP, GIF, AVIF o BMP. Se convierte
-        sola a WebP.
+        JPG, PNG, WebP, GIF, AVIF o BMP. Mínimo 600 × 600 px; máximo 8 MB.
       </p>
       <label className={styles.fileButton} htmlFor="imagen-producto">
         <svg aria-hidden="true" viewBox="0 0 20 20">
@@ -126,10 +124,7 @@ export default function ProductImageField({
           capture="environment"
         />
       </label>
-      <p className={styles.help} id="ayuda-imagen">
-        Máximo 8 MB de entrada y mínimo 600 × 600 px. También puedes enfocar este
-        campo y pegar una imagen con Ctrl+V o ⌘V.
-      </p>
+      <p className={styles.help} id="ayuda-imagen">También puedes pegar una imagen.</p>
 
       {error && (
         <p aria-live="polite" className={styles.error} role="alert">

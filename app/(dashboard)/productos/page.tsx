@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { Metadata } from "next";
 import ProductGrid from "@/components/ProductGrid";
 import ProductToast from "@/components/ProductToast";
 import { createClient } from "@/lib/supabase/server";
@@ -12,6 +13,8 @@ type ParametrosProductos = {
   aviso?: string;
   fallo?: string;
 };
+
+export const metadata: Metadata = { title: "Productos" };
 
 export default async function ProductosPage({
   searchParams,
@@ -35,11 +38,8 @@ export default async function ProductosPage({
       <ProductToast aviso={params.aviso} fallo={params.fallo} />
       <div className={styles.heading}>
         <div>
-          <p className={styles.eyebrow}>INVENTARIO</p>
+          <p className="inventory-label">Inventario</p>
           <h1>Productos</h1>
-          <p className={styles.description}>
-            Administra tus medicamentos, imágenes y existencias.
-          </p>
         </div>
         <Link className={styles.addButton} href="/productos/nuevo">
           <svg aria-hidden="true" viewBox="0 0 20 20">

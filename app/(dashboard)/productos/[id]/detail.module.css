@@ -33,7 +33,7 @@
 
 .header h1 {
   margin-top: 0.35rem;
-  font-size: clamp(2.2rem, 5vw, 3.6rem);
+  font-size: clamp(1.5rem, 4vw, 2.6rem);
   font-weight: 800;
   letter-spacing: -0.045em;
 }
@@ -55,6 +55,23 @@
   color: var(--color-accent-contrast);
   font-size: 1.125rem;
   font-weight: 700;
+}
+
+.consume {
+  min-height: 3.25rem;
+  padding: 0.65rem 1rem;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.consume:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
 }
 
 .productPanel {
