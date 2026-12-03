@@ -43,10 +43,17 @@ const navegacionMovil = [
   { etiqueta: "Compras", destino: "/compras", icono: "/menu-logos/lista-compras.webp" },
 ];
 
-function Icono({ children }: { children: React.ReactNode }) {
+function Icono({
+  children,
+  className,
+}: {
+  children: React.ReactNode;
+  className?: string;
+}) {
   return (
     <svg
       aria-hidden="true"
+      className={className}
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
@@ -159,15 +166,21 @@ export default function AppShell({
             href="/ajustes"
             onClick={() => setMenuAbierto(false)}
           >
-            <Icono>
-              <circle cx="12" cy="12" r="3" />
-              <path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.5.9l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.5-.9l-1.7.7-1.4-2.4 1.4-1.1a7 7 0 0 1 0-1.8l-1.4-1.1 1.4-2.4 1.7.7a8 8 0 0 1 1.5-.9l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.5.9l1.7-.7 1.4 2.4-1.4 1.1a7 7 0 0 1 0 1.7Z" />
-            </Icono>
+            <span aria-hidden="true" className={styles.navIconWrap}>
+              <Icono className={styles.navIcon}>
+                <circle cx="12" cy="12" r="3" />
+                <path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.5.9l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.5-.9l-1.7.7-1.4-2.4 1.4-1.1a7 7 0 0 1 0-1.8l-1.4-1.1 1.4-2.4 1.7.7a8 8 0 0 1 1.5-.9l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.5.9l1.7-.7 1.4 2.4-1.4 1.1a7 7 0 0 1 0 1.7Z" />
+              </Icono>
+            </span>
             <span>Ajustes</span>
           </Link>
           <form action={cerrarSesion}>
             <button className={styles.navItem} type="submit">
-              <Icono><path d="M10 17l5-5-5-5M15 12H3M21 19V5" /></Icono>
+              <span aria-hidden="true" className={styles.navIconWrap}>
+                <Icono className={styles.navIcon}>
+                  <path d="M10 17l5-5-5-5M15 12H3M21 19V5" />
+                </Icono>
+              </span>
               <span>Cerrar sesión</span>
             </button>
           </form>

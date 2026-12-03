@@ -1,5 +1,6 @@
 :root {
   color-scheme: dark;
+  --font-size-page-title: clamp(1.4rem, calc(1rem + 1.5vw), 2rem);
   --color-background: #000000;
   --color-surface: #0d0e10;
   --color-surface-raised: #181a1c;

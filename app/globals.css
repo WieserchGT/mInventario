@@ -54,9 +54,9 @@
   }
 
   h1 {
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
     font-family: var(--font-titulo), var(--font-sans), sans-serif;
-    font-size: clamp(1.5rem, 4vw, 2.6rem);
+    font-size: var(--font-size-page-title);
     font-weight: 700;
     line-height: 1.2;
   }
