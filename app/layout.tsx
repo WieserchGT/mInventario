@@ -9,8 +9,12 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Inventario | mInventario",
+  title: "LOGOWEB | Inventario privado",
   description: "Inventario personal de medicamentos.",
+  icons: {
+    icon: "/logoweb.png",
+    apple: "/logoweb.png",
+  },
 };
 
 export const viewport: Viewport = {

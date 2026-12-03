@@ -1,4 +1,5 @@
 import styles from "./page.module.css";
+import ProductImage from "@/components/ProductImage";
 
 const productos = [
   {
@@ -10,7 +11,6 @@ const productos = [
     precio: "$248.00",
     caducidad: "Caduca en 8 meses",
     tono: "verde",
-    ilustracion: "gotas",
   },
   {
     nombre: "Ketotifeno",
@@ -21,7 +21,6 @@ const productos = [
     precio: "$186.50",
     caducidad: "Caduca en 3 meses",
     tono: "amarillo",
-    ilustracion: "frasco",
   },
   {
     nombre: "Paracetamol",
@@ -32,7 +31,6 @@ const productos = [
     precio: null,
     caducidad: "Caduca en 12 meses",
     tono: "verde",
-    ilustracion: "caja",
   },
   {
     nombre: "Gel oftálmico",
@@ -43,7 +41,6 @@ const productos = [
     precio: "$312.00",
     caducidad: "Caduca en 20 días",
     tono: "naranja",
-    ilustracion: "gel",
   },
 ];
 
@@ -82,21 +79,11 @@ export default function Home() {
         <div className={styles.productGrid}>
           {productos.map((producto) => (
             <article className={styles.productCard} key={producto.nombre}>
-              <div
-                className={`${styles.productImage} ${styles[producto.ilustracion]}`}
-                aria-hidden="true"
-              >
-                <span className={styles.imageGlow} />
-                <span className={styles.packageArt}>
-                  {producto.ilustracion === "caja" ? (
-                    <span className={styles.tabletArt} />
-                  ) : (
-                    <>
-                      <span className={styles.capArt} />
-                      <span className={styles.labelArt} />
-                    </>
-                  )}
-                </span>
+              <div className={styles.imageWrap}>
+                <ProductImage
+                  alt={`Imagen de ${producto.nombre}`}
+                  className={styles.productImage}
+                />
                 <span className={styles.moreButton}>
                   <svg viewBox="0 0 20 20">
                     <circle cx="4" cy="10" r="1" />

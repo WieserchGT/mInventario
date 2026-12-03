@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import ThemeToggle from "@/components/ThemeToggle";
 import LoginForm from "./LoginForm";
 import styles from "./login.module.css";
 
 export const metadata: Metadata = {
-  title: "Iniciar sesión | mInventario",
+  title: "Iniciar sesión | LOGOWEB",
   description: "Accede a tu inventario personal de medicamentos.",
 };
 
@@ -15,14 +16,16 @@ export default function LoginPage() {
       <div aria-hidden="true" className={styles.ambient} />
       <ThemeToggle className={styles.themeToggle} />
       <section aria-labelledby="login-title" className={styles.card}>
-        <Link aria-label="mInventario, ir al inicio" className={styles.brand} href="/login">
-          <span className={styles.brandMark}>
-            <svg viewBox="0 0 36 36">
-              <path d="M18 7v22M7 18h22" />
-              <circle cx="18" cy="18" r="14" />
-            </svg>
-          </span>
-          <span>m<span>Inventario</span></span>
+        <Link aria-label="LOGOWEB, ir al inicio" className={styles.brand} href="/login">
+          <Image
+            alt=""
+            className={styles.brandMark}
+            height={48}
+            priority
+            src="/logoweb.png"
+            width={48}
+          />
+          <span>LOGOWEB</span>
         </Link>
 
         <div className={styles.intro}>
@@ -41,7 +44,7 @@ export default function LoginPage() {
           Tu inventario es privado y solo tú puedes acceder.
         </p>
       </section>
-      <p className={styles.footer}>mInventario <span>·</span> Tu espacio, bajo control.</p>
+      <p className={styles.footer}>LOGOWEB <span>·</span> Tu espacio, bajo control.</p>
     </main>
   );
 }

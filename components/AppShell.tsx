@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
@@ -101,13 +102,15 @@ export default function AppShell({
       <aside className={`${styles.sidebar} ${menuAbierto ? styles.sidebarOpen : ""}`}>
         <div className={styles.brand}>
           <Link className={styles.brandLink} href="/" onClick={() => setMenuAbierto(false)}>
-            <span className={styles.brandMark} aria-hidden="true">
-              <svg viewBox="0 0 36 36">
-                <path d="M18 7v22M7 18h22" />
-                <circle cx="18" cy="18" r="14" />
-              </svg>
-            </span>
-            <span className={styles.brandText}>m<span>Inventario</span></span>
+            <Image
+              alt=""
+              className={styles.brandMark}
+              height={44}
+              priority
+              src="/logoweb.png"
+              width={44}
+            />
+            <span className={styles.brandText}>LOGOWEB</span>
           </Link>
           <button
             aria-label="Cerrar navegación"

@@ -1,0 +1,59 @@
+.main {
+  width: min(100%, 1680px);
+  min-width: 0;
+  margin-inline: auto;
+  padding: clamp(1.5rem, 3.2vw, 3rem);
+}
+
+.eyebrow {
+  margin-bottom: 0.65rem;
+  color: var(--color-accent);
+  font-size: 0.7rem;
+  font-weight: 750;
+  letter-spacing: 0.13em;
+}
+
+.main h1 {
+  font-size: clamp(1.8rem, 3vw, 2.45rem);
+  font-weight: 680;
+  letter-spacing: -0.055em;
+  line-height: 1.12;
+}
+
+.description {
+  margin-top: 0.65rem;
+  color: var(--color-muted);
+  font-size: 0.9rem;
+}
+
+.imageSection {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(17rem, 0.9fr);
+  gap: 2rem;
+  margin-top: 2rem;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid var(--color-border);
+  border-radius: 1rem;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.imageSection h2 {
+  font-size: 0.95rem;
+  font-weight: 630;
+}
+
+.imageSection > div > p {
+  max-width: 30rem;
+  margin-top: 0.55rem;
+  color: var(--color-muted);
+  font-size: 0.78rem;
+  line-height: 1.65;
+}
+
+@media (max-width: 720px) {
+  .imageSection {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+}

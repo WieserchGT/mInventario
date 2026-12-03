@@ -1,4 +1,4 @@
--- Esquema inicial de mInventario. Ejecutar en el SQL Editor de Supabase.
+-- Esquema inicial de LOGOWEB. Ejecutar en el SQL Editor de Supabase.
 
 create table if not exists public.productos (
   id uuid primary key default gen_random_uuid(),
