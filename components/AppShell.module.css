@@ -291,11 +291,9 @@
 }
 
 .iconButton {
-  display: grid;
   width: 2.35rem;
   height: 2.35rem;
   flex: 0 0 auto;
-  place-items: center;
   border: 1px solid var(--color-border);
   border-radius: 0.72rem;
   background: var(--color-surface);
@@ -321,6 +319,10 @@
   background: var(--color-border);
 }
 
+.profileMenu {
+  position: relative;
+}
+
 .profile {
   display: flex;
   align-items: center;
@@ -329,6 +331,71 @@
   border: 0;
   background: transparent;
   text-align: left;
+  cursor: pointer;
+  list-style: none;
+}
+
+.profile::-webkit-details-marker {
+  display: none;
+}
+
+.accountDropdown {
+  position: absolute;
+  z-index: 25;
+  top: calc(100% + 0.8rem);
+  right: 0;
+  width: min(19rem, calc(100vw - 2rem));
+  padding: 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.9rem;
+  background: color-mix(in srgb, var(--color-surface) 94%, transparent);
+  box-shadow: 0 1rem 2.5rem #05070c45;
+  backdrop-filter: blur(18px);
+}
+
+.accountLabel,
+.accountEmail {
+  display: block;
+}
+
+.accountLabel {
+  color: var(--color-muted);
+  font-size: 0.68rem;
+}
+
+.accountEmail {
+  overflow-wrap: anywhere;
+  margin-top: 0.35rem;
+  color: var(--color-text);
+  font-size: 0.8rem;
+  font-weight: 580;
+}
+
+.logoutButton {
+  display: flex;
+  width: 100%;
+  min-height: 2.5rem;
+  align-items: center;
+  gap: 0.55rem;
+  margin-top: 0.85rem;
+  padding: 0.5rem 0.6rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.65rem;
+  background: var(--color-background);
+  color: var(--color-text);
+  font-size: 0.75rem;
+  text-align: left;
+  transition: border-color 150ms ease, color 150ms ease;
+}
+
+.logoutButton:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.logoutButton svg {
+  width: 1rem;
+  height: 1rem;
 }
 
 .avatar {
@@ -488,7 +555,8 @@
     padding-inline: 0.55rem;
   }
 
-  .profile {
+  .profileInfo,
+  .profile > svg {
     display: none;
   }
 }

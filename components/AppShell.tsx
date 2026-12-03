@@ -1,7 +1,10 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useState } from "react";
+import { cerrarSesion } from "@/app/actions/auth";
+import ThemeToggle from "@/components/ThemeToggle";
 import styles from "./AppShell.module.css";
 
 const navegacion = [
@@ -75,16 +78,15 @@ function Icono({ children }: { children: React.ReactNode }) {
   );
 }
 
-export default function AppShell({ children }: { children: React.ReactNode }) {
+export default function AppShell({
+  children,
+  email,
+}: {
+  children: React.ReactNode;
+  email: string;
+}) {
   const [menuAbierto, setMenuAbierto] = useState(false);
-
-  function cambiarTema() {
-    const temaActual = document.documentElement.dataset.theme;
-    const nuevoTema = temaActual === "dark" ? "light" : "dark";
-    document.documentElement.dataset.theme = nuevoTema;
-    document.documentElement.style.colorScheme = nuevoTema;
-    localStorage.setItem("tema", nuevoTema);
-  }
+  const pathname = usePathname();
 
   return (
     <div className={styles.shell}>
@@ -122,10 +124,15 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
 
         <p className={styles.navCaption}>MENÚ</p>
         <nav className={styles.navigation} aria-label="Navegación principal">
-          {navegacion.map((item, index) => (
+          {navegacion.map((item) => {
+            const activo =
+              pathname === item.destino ||
+              (item.destino !== "/" && pathname.startsWith(`${item.destino}/`));
+
+            return (
             <Link
-              aria-current={index === 0 ? "page" : undefined}
-              className={`${styles.navItem} ${index === 0 ? styles.navItemActive : ""}`}
+              aria-current={activo ? "page" : undefined}
+              className={`${styles.navItem} ${activo ? styles.navItemActive : ""}`}
               href={item.destino}
               key={item.etiqueta}
               onClick={() => setMenuAbierto(false)}
@@ -134,7 +141,8 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
               <span>{item.etiqueta}</span>
               {item.etiqueta === "Por caducar" && <span className={styles.navCount}>2</span>}
             </Link>
-          ))}
+            );
+          })}
         </nav>
 
         <div className={styles.sidebarBottom}>
@@ -148,17 +156,24 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
             </span>
             <span className={styles.secureDot} />
           </div>
-          <Link className={styles.navItem} href="/ajustes" onClick={() => setMenuAbierto(false)}>
+          <Link
+            aria-current={pathname === "/ajustes" ? "page" : undefined}
+            className={`${styles.navItem} ${pathname === "/ajustes" ? styles.navItemActive : ""}`}
+            href="/ajustes"
+            onClick={() => setMenuAbierto(false)}
+          >
             <Icono>
               <circle cx="12" cy="12" r="3" />
               <path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.5.9l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.5-.9l-1.7.7-1.4-2.4 1.4-1.1a7 7 0 0 1 0-1.8l-1.4-1.1 1.4-2.4 1.7.7a8 8 0 0 1 1.5-.9l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.5.9l1.7-.7 1.4 2.4-1.4 1.1a7 7 0 0 1 0 1.7Z" />
             </Icono>
             <span>Ajustes</span>
           </Link>
-          <button className={styles.navItem} type="button" disabled>
-            <Icono><path d="M10 17l5-5-5-5M15 12H3M21 19V5" /></Icono>
-            <span>Cerrar sesión</span>
-          </button>
+          <form action={cerrarSesion}>
+            <button className={styles.navItem} type="submit">
+              <Icono><path d="M10 17l5-5-5-5M15 12H3M21 19V5" /></Icono>
+              <span>Cerrar sesión</span>
+            </button>
+          </form>
           <div className={styles.sidebarFoot}>INVENTARIO PERSONAL <span>·</span> 2026</div>
         </div>
       </aside>
@@ -181,26 +196,28 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
             </label>
           </div>
           <div className={styles.topbarRight}>
-            <button
-              aria-label="Cambiar tema"
-              className={styles.iconButton}
-              onClick={cambiarTema}
-              type="button"
-            >
-              <Icono>
-                <circle cx="12" cy="12" r="4" />
-                <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" />
-              </Icono>
-            </button>
+            <ThemeToggle className={styles.iconButton} />
             <span className={styles.topbarDivider} />
-            <button aria-label="Perfil de usuario" className={styles.profile} type="button">
-              <span className={styles.avatar}>M</span>
-              <span className={styles.profileInfo}>
-                <strong>Mi cuenta</strong>
-                <small>Inventario privado</small>
-              </span>
-              <Icono><path d="m7 10 5 5 5-5" /></Icono>
-            </button>
+            <details className={styles.profileMenu}>
+              <summary aria-label="Abrir menú de cuenta" className={styles.profile}>
+                <span className={styles.avatar}>{email.charAt(0).toUpperCase() || "U"}</span>
+                <span className={styles.profileInfo}>
+                  <strong>Mi cuenta</strong>
+                  <small>Inventario privado</small>
+                </span>
+                <Icono><path d="m7 10 5 5 5-5" /></Icono>
+              </summary>
+              <div className={styles.accountDropdown}>
+                <span className={styles.accountLabel}>Sesión iniciada como</span>
+                <strong className={styles.accountEmail}>{email}</strong>
+                <form action={cerrarSesion}>
+                  <button className={styles.logoutButton} type="submit">
+                    <Icono><path d="M10 17l5-5-5-5M15 12H3M21 19V5" /></Icono>
+                    Cerrar sesión
+                  </button>
+                </form>
+              </div>
+            </details>
           </div>
         </header>
         <div className={styles.content}>{children}</div>
