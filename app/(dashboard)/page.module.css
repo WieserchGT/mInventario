@@ -1,0 +1,453 @@
+.main {
+  width: min(100%, 1680px);
+  min-width: 0;
+  margin-inline: auto;
+  padding: clamp(1.5rem, 3.2vw, 3rem);
+}
+
+@container (max-width: 700px) {
+  .productImage {
+    min-height: 10.5rem;
+  }
+}
+
+.heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: clamp(2rem, 4vw, 3.25rem);
+}
+
+.eyebrow {
+  margin-bottom: 0.65rem;
+  color: var(--color-accent);
+  font-size: 0.7rem;
+  font-weight: 750;
+  letter-spacing: 0.13em;
+}
+
+.heading h1 {
+  font-size: clamp(1.8rem, 3vw, 2.45rem);
+  font-weight: 680;
+  letter-spacing: -0.055em;
+  line-height: 1.12;
+}
+
+.description {
+  margin-top: 0.65rem;
+  color: var(--color-muted);
+  font-size: 0.9rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.actions button {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.65rem 0.95rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.8rem;
+  background: var(--color-surface);
+  font-size: 0.82rem;
+  font-weight: 600;
+  transition: background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
+}
+
+.actions svg {
+  width: 1rem;
+  height: 1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.7;
+}
+
+.actions .primaryButton {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  color: #fff;
+}
+
+.actions button:disabled {
+  opacity: 0.78;
+}
+
+.sectionHeading {
+  display: flex;
+  align-items: baseline;
+  gap: 0.8rem;
+  margin-bottom: 1.25rem;
+}
+
+.sectionHeading h2 {
+  font-size: 1.05rem;
+  font-weight: 630;
+  letter-spacing: -0.025em;
+}
+
+.sectionHeading span {
+  color: var(--color-muted);
+  font-size: 0.76rem;
+}
+
+.productGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.15rem;
+  container-type: inline-size;
+}
+
+.productCard {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: 1rem;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .productCard:hover {
+    transform: translateY(-3px);
+    border-color: color-mix(in srgb, var(--color-accent) 42%, var(--color-border));
+    box-shadow: var(--shadow-card-hover);
+  }
+
+  .actions button:not(:disabled):hover {
+    transform: translateY(-1px);
+    border-color: var(--color-accent);
+  }
+}
+
+.productImage {
+  position: relative;
+  display: grid;
+  min-height: 12.5rem;
+  aspect-ratio: 1.45;
+  place-items: center;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 68%, color-mix(in srgb, var(--art-tint) 15%, transparent), transparent 49%),
+    var(--color-image);
+  isolation: isolate;
+}
+
+.productImage::before,
+.productImage::after {
+  position: absolute;
+  z-index: -1;
+  width: 11rem;
+  height: 11rem;
+  border: 1px solid color-mix(in srgb, var(--art-tint) 10%, transparent);
+  border-radius: 50%;
+  content: "";
+}
+
+.productImage::after {
+  width: 8rem;
+  height: 8rem;
+}
+
+.gotas {
+  --art-tint: #73c2be;
+}
+
+.frasco {
+  --art-tint: #7e9bea;
+}
+
+.caja {
+  --art-tint: #c69769;
+}
+
+.gel {
+  --art-tint: #bd8edb;
+}
+
+.imageGlow {
+  position: absolute;
+  z-index: -1;
+  width: 5.5rem;
+  height: 5.5rem;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--art-tint) 13%, transparent);
+  filter: blur(1.2rem);
+}
+
+.packageArt {
+  position: relative;
+  display: block;
+  width: 4.5rem;
+  height: 8.5rem;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--art-tint) 28%, white);
+  border-radius: 0.85rem 0.85rem 1rem 1rem;
+  background: linear-gradient(110deg, #fff 2%, #f0f3f5 45%, #dfe5e9 100%);
+  box-shadow: 0 1rem 1.8rem #080b1250, inset -0.5rem 0 0.8rem #24314212;
+  transform: rotate(-7deg);
+}
+
+.packageArt::before {
+  position: absolute;
+  top: 2.15rem;
+  right: 0;
+  left: 0;
+  height: 2.5rem;
+  background: color-mix(in srgb, var(--art-tint) 78%, white);
+  content: "";
+}
+
+.packageArt::after {
+  position: absolute;
+  top: 2.55rem;
+  right: 0.55rem;
+  left: 0.55rem;
+  height: 0.3rem;
+  border-top: 1px solid #fff9;
+  border-bottom: 1px solid #fff9;
+  content: "";
+}
+
+.capArt {
+  position: absolute;
+  top: -0.55rem;
+  left: 50%;
+  width: 2.55rem;
+  height: 1.4rem;
+  border: 1px solid #b8c2ca;
+  border-radius: 0.4rem 0.4rem 0.2rem 0.2rem;
+  background: repeating-linear-gradient(90deg, #e1e6e9 0 4px, #f8fafb 4px 7px);
+  transform: translateX(-50%);
+}
+
+.labelArt {
+  position: absolute;
+  right: 0.8rem;
+  bottom: 1.1rem;
+  left: 0.8rem;
+  height: 0.18rem;
+  border-radius: 1rem;
+  background: #35435428;
+  box-shadow: 0 0.38rem #35435418;
+}
+
+.caja .packageArt {
+  width: 7rem;
+  height: 5rem;
+  border-radius: 0.35rem;
+  background: linear-gradient(145deg, #fff 0%, #e8e4de 100%);
+  transform: rotate(-6deg);
+}
+
+.caja .packageArt::before {
+  top: 0;
+  right: auto;
+  bottom: 0;
+  left: 0;
+  width: 1.15rem;
+  height: auto;
+  background: color-mix(in srgb, var(--art-tint) 85%, white);
+}
+
+.caja .packageArt::after {
+  top: 1.4rem;
+  right: 0.65rem;
+  left: 1.7rem;
+  height: 0.3rem;
+  border: 0;
+  border-radius: 1rem;
+  background: #5f647144;
+  box-shadow: 0 0.55rem #5f647122;
+}
+
+.tabletArt {
+  position: absolute;
+  right: 0.55rem;
+  bottom: -0.55rem;
+  width: 2.3rem;
+  height: 2.3rem;
+  border: 1px solid #fff9;
+  border-radius: 50%;
+  background: linear-gradient(140deg, #f4dfc0 0 50%, #fff8eb 50%);
+}
+
+.moreButton {
+  position: absolute;
+  top: 0.7rem;
+  right: 0.7rem;
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  place-items: center;
+  border: 1px solid var(--color-border);
+  border-radius: 0.65rem;
+  background: color-mix(in srgb, var(--color-surface) 86%, transparent);
+  color: var(--color-muted);
+  backdrop-filter: blur(12px);
+}
+
+.moreButton svg {
+  width: 1rem;
+  height: 1rem;
+  fill: currentColor;
+}
+
+.cardContent {
+  padding: 1rem;
+}
+
+.productMeta,
+.cardFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.productMeta > span:first-child {
+  overflow: hidden;
+  color: var(--color-muted);
+  font-size: 0.7rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.price,
+.stock {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 0.25rem;
+  color: var(--color-text);
+  font-size: 0.73rem;
+  font-weight: 620;
+}
+
+.price svg,
+.stock svg {
+  width: 0.9rem;
+  height: 0.9rem;
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.45;
+}
+
+.cardContent h3 {
+  overflow: hidden;
+  margin-top: 0.55rem;
+  font-size: 0.97rem;
+  font-weight: 640;
+  letter-spacing: -0.025em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.brand {
+  overflow: hidden;
+  margin-top: 0.25rem;
+  color: var(--color-muted);
+  font-size: 0.73rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.brand span {
+  padding-inline: 0.15rem;
+  color: var(--color-border-strong);
+}
+
+.cardFooter {
+  min-height: 2rem;
+  margin-top: 1rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.stock {
+  font-size: 0.75rem;
+}
+
+.expiry {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--color-muted);
+  font-size: 0.68rem;
+  text-align: right;
+}
+
+.dot {
+  width: 0.42rem;
+  height: 0.42rem;
+  flex: 0 0 auto;
+  border-radius: 50%;
+}
+
+.verde {
+  background: #55c99a;
+  box-shadow: 0 0 0.6rem #55c99a55;
+}
+
+.amarillo {
+  background: #e8bd59;
+  box-shadow: 0 0 0.6rem #e8bd5955;
+}
+
+.naranja {
+  background: #ec9159;
+  box-shadow: 0 0 0.6rem #ec915955;
+}
+
+@media (max-width: 1150px) {
+  .productGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .main {
+    padding: 1.5rem 1.15rem 2rem;
+  }
+
+  .heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 1.2rem;
+    margin-bottom: 2rem;
+  }
+
+  .actions {
+    width: 100%;
+  }
+
+  .actions button {
+    flex: 1;
+    padding-inline: 0.6rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .productGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .productImage {
+    min-height: 11.5rem;
+  }
+
+  .sectionHeading {
+    justify-content: space-between;
+  }
+}
