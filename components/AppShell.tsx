@@ -12,54 +12,27 @@ const navegacion = [
   {
     etiqueta: "Dashboard",
     destino: "/",
-    icono: (
-      <>
-        <rect x="3" y="3" width="7" height="7" rx="1.5" />
-        <rect x="14" y="3" width="7" height="5" rx="1.5" />
-        <rect x="14" y="12" width="7" height="9" rx="1.5" />
-        <rect x="3" y="14" width="7" height="7" rx="1.5" />
-      </>
-    ),
+    icono: "/menu-logos/dashboard.webp",
   },
   {
     etiqueta: "Productos",
     destino: "/productos",
-    icono: (
-      <>
-        <path d="m4 7 8-4 8 4-8 4-8-4Z" />
-        <path d="M4 12l8 4 8-4M4 17l8 4 8-4M12 11v5" />
-      </>
-    ),
+    icono: "/menu-logos/productos.webp",
   },
   {
     etiqueta: "Por caducar",
     destino: "/caducidad",
-    icono: (
-      <>
-        <circle cx="12" cy="12" r="9" />
-        <path d="M12 7v5l3 2" />
-      </>
-    ),
+    icono: "/menu-logos/por-caducar.webp",
   },
   {
     etiqueta: "Lista de compras",
     destino: "/compras",
-    icono: (
-      <>
-        <path d="M5 8h14l1 12H4L5 8Z" />
-        <path d="M9 8V6a3 3 0 0 1 6 0v2M8 12h.01M16 12h.01" />
-      </>
-    ),
+    icono: "/menu-logos/lista-compras.webp",
   },
   {
     etiqueta: "Movimientos",
     destino: "/movimientos",
-    icono: (
-      <>
-        <path d="M4 7h15l-3-3M20 17H5l3 3" />
-        <path d="M19 7a7 7 0 0 1 0 10M5 17A7 7 0 0 1 5 7" />
-      </>
-    ),
+    icono: "/menu-logos/movimientos.webp",
   },
 ];
 
@@ -140,7 +113,15 @@ export default function AppShell({
               key={item.etiqueta}
               onClick={() => setMenuAbierto(false)}
             >
-              <Icono>{item.icono}</Icono>
+              <span aria-hidden="true" className={styles.navIconWrap}>
+                <Image
+                  alt=""
+                  className={styles.navIcon}
+                  height={40}
+                  src={item.icono}
+                  width={40}
+                />
+              </span>
               <span>{item.etiqueta}</span>
               {item.etiqueta === "Por caducar" && <span className={styles.navCount}>2</span>}
             </Link>
