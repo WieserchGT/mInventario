@@ -1,5 +1,5 @@
 {
-  "name": "logoweb",
+  "name": "arciniega",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -13,7 +13,8 @@
     "@supabase/supabase-js": "^2.120.0",
     "next": "16.5.0",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "sharp": "^0.35.6"
   },
   "devDependencies": {
     "@types/node": "^24.19.4",

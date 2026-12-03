@@ -1,0 +1,126 @@
+.menu {
+  position: absolute;
+  z-index: 3;
+  top: 0.8rem;
+  right: 0;
+}
+
+.trigger {
+  display: grid;
+  width: 3rem;
+  height: 3rem;
+  place-items: center;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  background: var(--color-surface-raised);
+  color: var(--color-text);
+  cursor: pointer;
+  list-style: none;
+}
+
+.trigger::-webkit-details-marker {
+  display: none;
+}
+
+.trigger svg {
+  width: 1.35rem;
+  height: 1.35rem;
+  fill: currentColor;
+}
+
+.items {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  right: 0;
+  display: grid;
+  min-width: 12rem;
+  padding: 0.45rem;
+  border: 1px solid var(--color-border);
+  border-radius: 1.25rem;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.items a,
+.items button {
+  display: flex;
+  min-height: 3rem;
+  align-items: center;
+  padding: 0.55rem 0.85rem;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--color-text);
+  cursor: pointer;
+  font: inherit;
+  font-size: 1rem;
+  text-align: left;
+}
+
+.items a:hover,
+.items button:hover {
+  background: var(--color-surface-raised);
+}
+
+.items .deleteAction {
+  color: var(--color-danger);
+}
+
+.dialog {
+  width: min(30rem, calc(100vw - 2rem));
+  margin: auto;
+  padding: 2rem;
+  border: 1px solid var(--color-border);
+  border-radius: 2rem;
+  background: var(--color-surface);
+  color: var(--color-text);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.dialog::backdrop {
+  background: #10191dbd;
+}
+
+.dialog h2 {
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+
+.dialog p {
+  margin-top: 0.75rem;
+  color: var(--color-muted);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.dialogActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.dialogActions button {
+  min-height: 3.25rem;
+  padding: 0.65rem 1.25rem;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-raised);
+  color: var(--color-text);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.dialogActions .confirm {
+  border-color: var(--color-danger);
+  background: var(--color-danger);
+  color: #fff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .items,
+  .dialog {
+    scroll-behavior: auto;
+  }
+}

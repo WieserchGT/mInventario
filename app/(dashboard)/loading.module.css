@@ -1,0 +1,87 @@
+.main {
+  width: min(100%, 1680px);
+  margin-inline: auto;
+  padding: clamp(2rem, 4vw, 3rem);
+}
+
+.heading {
+  display: grid;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+}
+
+.line,
+.lineShort,
+.title,
+.image {
+  display: block;
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-raised);
+  animation: skeleton 1.4s ease-in-out infinite;
+}
+
+.line {
+  width: 9rem;
+  height: 1.1rem;
+}
+
+.lineShort {
+  width: 55%;
+  height: 1.1rem;
+}
+
+.title {
+  width: min(20rem, 80%);
+  height: 2.8rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2.5rem 1.5rem;
+}
+
+.card {
+  display: grid;
+  min-width: 0;
+  gap: 0.9rem;
+  padding: 1.25rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+}
+
+.image {
+  width: min(100%, 15rem);
+  aspect-ratio: 1;
+  justify-self: center;
+  border-radius: 50%;
+  background: #fff;
+}
+
+@keyframes skeleton {
+  50% {
+    opacity: 0.55;
+  }
+}
+
+@media (max-width: 1150px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .line,
+  .lineShort,
+  .title,
+  .image {
+    animation: none;
+  }
+}

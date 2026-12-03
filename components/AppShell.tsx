@@ -110,7 +110,7 @@ export default function AppShell({
               src="/logoweb.png"
               width={44}
             />
-            <span className={styles.brandText}>LOGOWEB</span>
+            <span className={styles.brandText}>Arciniega</span>
           </Link>
           <button
             aria-label="Cerrar navegación"
@@ -192,11 +192,11 @@ export default function AppShell({
             >
               <Icono><path d="M4 6h16M4 12h16M4 18h16" /></Icono>
             </button>
-            <label className={styles.search}>
+            <form action="/productos" className={styles.search} method="get">
               <Icono><circle cx="10.8" cy="10.8" r="6.8" /><path d="m16 16 4 4" /></Icono>
-              <input aria-label="Buscar productos" placeholder="Buscar productos..." type="search" />
+              <input aria-label="Buscar por nombre o marca" name="q" placeholder="Buscar por nombre o marca..." type="search" />
               <kbd>⌘ K</kbd>
-            </label>
+            </form>
           </div>
           <div className={styles.topbarRight}>
             <ThemeToggle className={styles.iconButton} />

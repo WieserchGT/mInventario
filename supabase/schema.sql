@@ -1,4 +1,4 @@
--- Esquema inicial de LOGOWEB. Ejecutar en el SQL Editor de Supabase.
+-- Esquema inicial de Arciniega. Ejecutar en el SQL Editor de Supabase.
 
 create table if not exists public.productos (
   id uuid primary key default gen_random_uuid(),
@@ -155,7 +155,8 @@ select
     when min(l.fecha_caducidad) filter (where l.cantidad > 0) is not null
       then 'verde'
     else null
-  end as estado_caducidad
+  end as estado_caducidad,
+  min(l.fecha_caducidad) filter (where l.cantidad > 0) as caducidad_proxima
 from public.productos p
 left join public.lotes l
   on l.producto_id = p.id

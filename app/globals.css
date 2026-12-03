@@ -19,7 +19,7 @@
     min-width: 320px;
     min-height: 100%;
     scroll-behavior: smooth;
-    color-scheme: dark;
+    color-scheme: light dark;
     background: var(--color-background);
   }
 
@@ -28,8 +28,10 @@
     overflow-x: hidden;
     background: var(--color-background);
     color: var(--color-text);
-    font-family: var(--font-inter), Inter, ui-sans-serif, system-ui, sans-serif;
-    font-size: 0.9375rem;
+    font-family: var(--font-sans), Nunito, ui-rounded, system-ui, sans-serif;
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1.5;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
     transition: background-color 220ms ease, color 220ms ease;
@@ -45,6 +47,14 @@
     cursor: pointer;
   }
 
+  button,
+  input,
+  label,
+  small,
+  kbd {
+    font-size: max(1rem, 1em);
+  }
+
   button:disabled {
     cursor: not-allowed;
   }
@@ -55,7 +65,7 @@
   }
 
   ::selection {
-    color: #fff;
+    color: var(--color-accent-contrast);
     background: var(--color-accent);
   }
 

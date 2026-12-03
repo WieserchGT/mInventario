@@ -6,7 +6,7 @@ import LoginForm from "./LoginForm";
 import styles from "./login.module.css";
 
 export const metadata: Metadata = {
-  title: "Iniciar sesión | LOGOWEB",
+  title: "Iniciar sesión | Arciniega",
   description: "Accede a tu inventario personal de medicamentos.",
 };
 
@@ -16,7 +16,7 @@ export default function LoginPage() {
       <div aria-hidden="true" className={styles.ambient} />
       <ThemeToggle className={styles.themeToggle} />
       <section aria-labelledby="login-title" className={styles.card}>
-        <Link aria-label="LOGOWEB, ir al inicio" className={styles.brand} href="/login">
+        <Link aria-label="Arciniega, ir al inicio" className={styles.brand} href="/login">
           <Image
             alt=""
             className={styles.brandMark}
@@ -25,7 +25,7 @@ export default function LoginPage() {
             src="/logoweb.png"
             width={48}
           />
-          <span>LOGOWEB</span>
+          <span>Arciniega</span>
         </Link>
 
         <div className={styles.intro}>
@@ -44,7 +44,7 @@ export default function LoginPage() {
           Tu inventario es privado y solo tú puedes acceder.
         </p>
       </section>
-      <p className={styles.footer}>LOGOWEB <span>·</span> Tu espacio, bajo control.</p>
+      <p className={styles.footer}>Arciniega <span>·</span> Tu espacio, bajo control.</p>
     </main>
   );
 }

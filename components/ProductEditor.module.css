@@ -1,0 +1,41 @@
+.main {
+  width: min(100%, 1680px);
+  margin-inline: auto;
+  padding: clamp(2rem, 4vw, 3rem);
+}
+
+.back {
+  display: inline-flex;
+  min-height: 3rem;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--color-muted);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.back:hover {
+  color: var(--color-accent);
+}
+
+.eyebrow {
+  margin-top: 1.5rem;
+  color: var(--color-accent);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.main h1 {
+  margin-top: 0.25rem;
+  margin-bottom: 2rem;
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+}
+
+@media (max-width: 720px) {
+  .main {
+    padding: 2rem 1.25rem;
+  }
+}

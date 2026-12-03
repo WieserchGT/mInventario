@@ -1,58 +1,28 @@
+import Link from "next/link";
+import { createClient } from "@/lib/supabase/server";
+import { firmarImagenes, obtenerProductos } from "@/lib/productos/data";
+import ProductGrid from "@/components/ProductGrid";
+import ProductToast from "@/components/ProductToast";
 import styles from "./page.module.css";
-import ProductImage from "@/components/ProductImage";
 
-const productos = [
-  {
-    nombre: "Lágrimas artificiales",
-    marca: "Systane",
-    categoria: "Gotas oftálmicas",
-    presentacion: "Frasco · 10 ml",
-    stock: "4 cajas",
-    precio: "$248.00",
-    caducidad: "Caduca en 8 meses",
-    tono: "verde",
-  },
-  {
-    nombre: "Ketotifeno",
-    marca: "Sophia",
-    categoria: "Gotas oftálmicas",
-    presentacion: "Frasco · 5 ml",
-    stock: "2 cajas",
-    precio: "$186.50",
-    caducidad: "Caduca en 3 meses",
-    tono: "amarillo",
-  },
-  {
-    nombre: "Paracetamol",
-    marca: "Genérico",
-    categoria: "Pastillas",
-    presentacion: "Caja · 20 tabletas",
-    stock: "1 caja",
-    precio: null,
-    caducidad: "Caduca en 12 meses",
-    tono: "verde",
-  },
-  {
-    nombre: "Gel oftálmico",
-    marca: "Refresh",
-    categoria: "Gotas oftálmicas",
-    presentacion: "Tubo · 10 g",
-    stock: "3 cajas",
-    precio: "$312.00",
-    caducidad: "Caduca en 20 días",
-    tono: "naranja",
-  },
-];
+export default async function Home({
+  searchParams,
+}: {
+  searchParams: Promise<{ aviso?: string; fallo?: string }>;
+}) {
+  const [params, supabase] = await Promise.all([searchParams, createClient()]);
+  const rows = await obtenerProductos(supabase);
+  const productos = await firmarImagenes(supabase, rows);
 
-export default function Home() {
   return (
     <main className={styles.main}>
+      <ProductToast aviso={params.aviso} fallo={params.fallo} />
       <div className={styles.heading}>
         <div>
           <p className={styles.eyebrow}>VISTA DE INVENTARIO</p>
           <h1>Productos</h1>
           <p className={styles.description}>
-            Un vistazo claro a lo que tienes y lo que está por caducar.
+            Consulta tus medicamentos y las fechas de caducidad de sus lotes.
           </p>
         </div>
         <div className={styles.actions}>
@@ -62,67 +32,23 @@ export default function Home() {
             </svg>
             Exportar
           </button>
-          <button className={styles.primaryButton} type="button" disabled>
+          <Link className={styles.primaryButton} href="/productos/nuevo">
             <svg aria-hidden="true" viewBox="0 0 20 20">
               <path d="M10 4v12M4 10h12" />
             </svg>
             Añadir producto
-          </button>
+          </Link>
         </div>
       </div>
 
       <section className={styles.section} aria-labelledby="recientes">
         <div className={styles.sectionHeading}>
           <h2 id="recientes">Tu inventario</h2>
-          <span>4 productos de muestra</span>
+          <span>
+            {productos.length} {productos.length === 1 ? "producto" : "productos"}
+          </span>
         </div>
-        <div className={styles.productGrid}>
-          {productos.map((producto) => (
-            <article className={styles.productCard} key={producto.nombre}>
-              <div className={styles.imageWrap}>
-                <ProductImage
-                  alt={`Imagen de ${producto.nombre}`}
-                  className={styles.productImage}
-                />
-                <span className={styles.moreButton}>
-                  <svg viewBox="0 0 20 20">
-                    <circle cx="4" cy="10" r="1" />
-                    <circle cx="10" cy="10" r="1" />
-                    <circle cx="16" cy="10" r="1" />
-                  </svg>
-                </span>
-              </div>
-              <div className={styles.cardContent}>
-                <div className={styles.productMeta}>
-                  <span>{producto.categoria}</span>
-                  {producto.precio && (
-                    <span className={styles.price}>
-                      <svg aria-hidden="true" viewBox="0 0 16 16">
-                        <path d="M8 1.5v13M11.5 4H6.75a2 2 0 0 0 0 4h2.5a2 2 0 0 1 0 4H4.5" />
-                      </svg>
-                      {producto.precio}
-                    </span>
-                  )}
-                </div>
-                <h3>{producto.nombre}</h3>
-                <p className={styles.brand}>{producto.marca} <span>·</span> {producto.presentacion}</p>
-                <div className={styles.cardFooter}>
-                  <span className={styles.stock}>
-                    <svg aria-hidden="true" viewBox="0 0 16 16">
-                      <path d="m2 5 6-3 6 3v6l-6 3-6-3V5Z" />
-                      <path d="m2.5 5.25 5.5 3 5.5-3M8 8.5V14" />
-                    </svg>
-                    {producto.stock}
-                  </span>
-                  <span className={styles.expiry}>
-                    <span className={`${styles.dot} ${styles[producto.tono]}`} />
-                    {producto.caducidad}
-                  </span>
-                </div>
-              </div>
-            </article>
-          ))}
-        </div>
+        <ProductGrid productos={productos} />
       </section>
     </main>
   );

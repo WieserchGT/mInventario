@@ -1,15 +1,16 @@
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
+import { Nunito } from "next/font/google";
 import "./globals.css";
 
-const inter = Inter({
-  variable: "--font-inter",
+const nunito = Nunito({
+  variable: "--font-sans",
   subsets: ["latin"],
   display: "swap",
+  weight: ["400", "700", "800"],
 });
 
 export const metadata: Metadata = {
-  title: "LOGOWEB | Inventario privado",
+  title: "Arciniega | Inventario",
   description: "Inventario personal de medicamentos.",
   icons: {
     icon: "/logoweb.png",
@@ -18,14 +19,14 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#14171f",
+  themeColor: "#161b1f",
 };
 
 const temaInicial = `
   (() => {
     try {
       const guardado = localStorage.getItem("tema");
-      const tema = guardado || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+      const tema = guardado || "dark";
       document.documentElement.dataset.theme = tema;
       document.documentElement.style.colorScheme = tema;
     } catch {
@@ -40,7 +41,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="es" className={inter.variable} suppressHydrationWarning>
+    <html lang="es" className={nunito.variable} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: temaInicial }} />
       </head>

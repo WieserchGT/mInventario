@@ -2,59 +2,59 @@
   width: min(100%, 1680px);
   min-width: 0;
   margin-inline: auto;
-  padding: clamp(1.5rem, 3.2vw, 3rem);
+  padding: clamp(2rem, 4vw, 3rem);
 }
 
 .eyebrow {
-  margin-bottom: 0.65rem;
+  margin-bottom: 0.75rem;
   color: var(--color-accent);
-  font-size: 0.7rem;
-  font-weight: 750;
-  letter-spacing: 0.13em;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
 }
 
 .main h1 {
-  font-size: clamp(1.8rem, 3vw, 2.45rem);
-  font-weight: 680;
-  letter-spacing: -0.055em;
-  line-height: 1.12;
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 1.15;
 }
 
 .description {
-  margin-top: 0.65rem;
+  margin-top: 0.75rem;
   color: var(--color-muted);
-  font-size: 0.9rem;
+  font-size: 1.125rem;
 }
 
 .empty {
   display: grid;
-  min-height: 19rem;
+  min-height: 22rem;
   align-content: center;
   justify-items: center;
-  gap: 0.65rem;
+  gap: 1rem;
   margin-top: 2rem;
   padding: 2rem;
   border: 1px dashed var(--color-border-strong);
-  border-radius: 1rem;
-  background: color-mix(in srgb, var(--color-surface) 66%, transparent);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
   text-align: center;
 }
 
 .icon {
   display: grid;
-  width: 3.5rem;
-  height: 3.5rem;
-  margin-bottom: 0.4rem;
+  width: 4rem;
+  height: 4rem;
+  margin-bottom: 0.25rem;
   place-items: center;
-  border: 1px solid color-mix(in srgb, var(--color-accent) 24%, transparent);
-  border-radius: 1rem;
-  background: color-mix(in srgb, var(--color-accent) 10%, transparent);
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  background: var(--color-surface-raised);
   color: var(--color-accent);
 }
 
 .icon svg {
-  width: 2rem;
-  height: 2rem;
+  width: 2.25rem;
+  height: 2.25rem;
   fill: none;
   stroke: currentColor;
   stroke-linecap: round;
@@ -63,11 +63,17 @@
 }
 
 .empty h2 {
-  font-size: 0.95rem;
-  font-weight: 620;
+  font-size: 1.25rem;
+  font-weight: 700;
 }
 
 .empty p {
   color: var(--color-muted);
-  font-size: 0.8rem;
+  font-size: 1.125rem;
+}
+
+@media (max-width: 720px) {
+  .main {
+    padding: 2rem 1.25rem;
+  }
 }
