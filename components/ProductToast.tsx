@@ -15,7 +15,10 @@ const mensajes: Record<string, { texto: string; tipo: "success" | "error" }> = {
   "lote-cantidad": { texto: "Indica una cantidad válida.", tipo: "error" },
   "lote-unidades": { texto: "Indica unidades válidas.", tipo: "error" },
   "lote-fecha": { texto: "Revisa las fechas.", tipo: "error" },
-  lote: { texto: "No se pudo guardar el lote.", tipo: "error" },
+  lote: {
+    texto: "No se pudo guardar el lote. Comprueba que la migración de lotes esté aplicada en este proyecto de Supabase; si ya está aplicada, revisa los registros del servidor.",
+    tipo: "error",
+  },
   "lote-eliminar": { texto: "No se pudo eliminar el lote.", tipo: "error" },
   "lote-vacio": { texto: "El lote no tiene existencias.", tipo: "error" },
   "lote-ajuste": { texto: "No se pudo ajustar el lote.", tipo: "error" },

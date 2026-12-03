@@ -283,7 +283,7 @@ async function crearLoteInicial(
 
   if (error) {
     console.error("No se pudo crear el lote inicial.", error);
-    return "revisa la cantidad, la caducidad y los permisos de la base de datos.";
+    return "No se pudo guardar el lote. Comprueba que la migración de lotes esté aplicada en este proyecto de Supabase; si ya está aplicada, revisa los registros del servidor.";
   }
   return null;
 }
