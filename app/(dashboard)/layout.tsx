@@ -2,20 +2,23 @@ import type { ReactNode } from "react";
 import { redirect } from "next/navigation";
 import AppShell from "@/components/AppShell";
 import { createClient } from "@/lib/supabase/server";
+import { getUserOrNull } from "@/lib/supabase/session";
 
 export const dynamic = "force-dynamic";
 
 export default async function DashboardLayout({ children }: { children: ReactNode }) {
   const supabase = await createClient();
-  const { data, error } = await supabase.auth.getUser();
-
-  if (error) {
-    throw new Error(`No se pudo verificar la sesión: ${error.message}`);
+  let user;
+  try {
+    user = await getUserOrNull(supabase);
+  } catch (error) {
+    console.error("No se pudo verificar la sesión del usuario.", error);
+    throw new Error("No se pudo verificar la sesión del usuario.");
   }
 
-  if (!data.user) {
+  if (!user) {
     redirect("/login");
   }
 
-  return <AppShell email={data.user.email ?? ""}>{children}</AppShell>;
+  return <AppShell email={user.email ?? ""}>{children}</AppShell>;
 }
